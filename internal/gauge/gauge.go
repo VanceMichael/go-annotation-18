@@ -134,6 +134,9 @@ func (r *Registry) Reaches() []model.Reach {
 //
 // 未建曲线的站点返回 model.ErrNoRatingCurve。
 func Discharge(s model.Station, levelM float64) (float64, error) {
+	if !s.HasRating() {
+		return 0, fmt.Errorf("%w: %s", model.ErrNoRatingCurve, s.Code)
+	}
 	c := s.Rating
 	if levelM <= c.ZeroLevel {
 		return 0, nil
